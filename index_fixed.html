@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Sprouts</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="tree-planting.jpg">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4fff4;
+    color:#333;
+    line-height:1.7;
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#1b5e20;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:700;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#a5ff9f;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:50px;
+    padding:120px 10% 60px;
+    background:linear-gradient(to right,#e8f5e9,#ffffff);
+    flex-wrap:wrap;
+}
+
+.hero-image{
+    width:450px;
+    max-width:100%;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    animation:float 3s ease-in-out infinite;
+}
+
+.hero-content{
+    max-width:550px;
+}
+
+.hero h1{
+    font-size:55px;
+    color:#1b5e20;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#2e7d32;
+    color:white;
+    text-decoration:none;
+    border:none;
+    padding:15px 35px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:17px;
+}
+
+.btn:hover{
+    background:#43a047;
+    transform:translateY(-4px);
+}
+
+section{
+    padding:90px 10%;
+}
+
+section h2{
+    text-align:center;
+    color:#1b5e20;
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+section>p{
+    text-align:center;
+    max-width:900px;
+    margin:0 auto 40px;
+}
+
+.features,
+.mission-grid,
+.tips-grid,
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card,
+.mission-card,
+.tip,
+.counter-box,
+.quiz-box,
+#feedbackForm{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover,
+.mission-card:hover,
+.tip:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.card h3,
+.mission-card h3{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.tip{
+    border-left:6px solid #2e7d32;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:18px;
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.counter-box{
+    text-align:center;
+    max-width:500px;
+    margin:auto;
+}
+
+#treeCount{
+    font-size:70px;
+    color:#2e7d32;
+    margin:20px 0;
+}
+
+.quiz-box{
+    max-width:800px;
+    margin:auto;
+}
+
+.question{
+    margin-bottom:30px;
+}
+
+.question p{
+    margin-bottom:12px;
+    font-weight:600;
+}
+
+.question label{
+    display:block;
+    margin:8px 0;
+}
+
+#result{
+    margin-top:25px;
+    text-align:center;
+    font-size:22px;
+    color:#2e7d32;
+    font-weight:600;
+}
+
+#feedbackForm{
+    max-width:700px;
+    margin:auto;
+}
+
+#feedbackForm input,
+#feedbackForm textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:18px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+#feedbackForm textarea{
+    resize:none;
+    height:150px;
+}
+
+#contact{
+    text-align:center;
+}
+
+#contact a{
+    color:#2e7d32;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+footer{
+    background:#1b5e20;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+#darkModeBtn,
+#topBtn{
+    position:fixed;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:#2e7d32;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    transition:.3s;
+}
+
+#darkModeBtn{
+    right:20px;
+    bottom:90px;
+}
+
+#topBtn{
+    right:20px;
+    bottom:20px;
+}
+
+#darkModeBtn:hover,
+#topBtn:hover{
+    background:#43a047;
+}
+
+.dark-mode{
+    background:#121212;
+    color:white;
+}
+
+.dark-mode header{
+    background:#000;
+}
+
+.dark-mode .card,
+.dark-mode .mission-card,
+.dark-mode .tip,
+.dark-mode .counter-box,
+.dark-mode .quiz-box,
+.dark-mode #feedbackForm{
+    background:#222;
+    color:white;
+}
+
+.dark-mode footer{
+    background:#000;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+    padding:15px 20px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:12px;
+}
+
+.hero{
+    text-align:center;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+section{
+    padding:80px 7%;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🌱 Green Sprouts
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#mission">Mission</a>
+<a href="#tips">Eco Tips</a>
+<a href="#gallery">Gallery</a>
+<a href="#quiz">Quiz</a>
+<a href="#feedback">Feedback</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+<section id="home" class="hero">
+
+<img src="hero.jpg" alt="Nature" class="hero-image">
+
+<div class="hero-content">
+
+<h1>Grow Green, Live Clean</h1>
+
+<p>
+Together we can build a greener future by planting trees,
+saving water, protecting wildlife and reducing pollution.
+Every small action makes a big difference.
+</p>
+
+<a href="#about" class="btn">
+Get Started
+</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About Green Sprouts</h2>
+
+<p>
+Green Sprouts is an environmental awareness initiative that inspires
+people to care for nature and take small but meaningful actions that
+help create a healthier planet.
+</p>
+
+<div class="features">
+
+<div class="card">
+
+<img src="tree-planting.jpg" alt="Tree Plantation">
+
+<h3>Plant Trees</h3>
+
+<p>
+Trees improve air quality, provide oxygen and create habitats for wildlife.
+Planting even one tree can make a lasting impact.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="water.jpg" alt="Save Water">
+
+<h3>Save Water</h3>
+
+<p>
+Every drop counts. Turn off taps, fix leaks and conserve water to
+protect one of Earth's most valuable resources.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="recycle.jpg" alt="Recycle">
+
+<h3>Recycle Waste</h3>
+
+<p>
+Recycling helps reduce pollution, saves energy and keeps our
+environment cleaner for everyone.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="wildlife.jpg" alt="Wildlife">
+
+<h3>Protect Wildlife</h3>
+
+<p>
+Forests and animals are essential to our ecosystem.
+Let's protect habitats and preserve biodiversity.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="mission">
+
+<h2>Our Mission</h2>
+
+<div class="mission-grid">
+
+<div class="mission-card">
+
+<h3>🌳 Plant More Trees</h3>
+
+<p>
+Increase green spaces and reduce pollution by encouraging tree plantation.
+</p>
+
+</div>
+
+<div class="mission-card">
+
+<h3>💧 Save Water</h3>
+
+<p>
+Promote responsible water usage and rainwater harvesting.
+</p>
+
+</div>
+
+<div class="mission-card">
+
+<h3>♻ Reduce Waste</h3>
+
+<p>
+Practice recycling and reduce single-use plastics in daily life.
+</p>
+
+</div>
+
+<div class="mission-card">
+
+<h3>🌍 Spread Awareness</h3>
+
+<p>
+Encourage communities to adopt eco-friendly habits and inspire change.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="tips">
+
+<h2>Daily Eco Tips</h2>
+
+<div class="tips-grid">
+
+<div class="tip">💡 Carry a reusable water bottle.</div>
+
+<div class="tip">💡 Use cloth bags instead of plastic bags.</div>
+
+
+<div class="tip">💡 Switch off lights when not in use.</div>
+
+<div class="tip">💡 Walk or cycle for short distances.</div>
+
+<div class="tip">💡 Separate wet and dry waste.</div>
+
+<div class="tip">💡 Plant at least one tree every year.</div>
+
+</div>
+
+</section>
+<section id="gallery">
+
+<h2>Nature Gallery</h2>
+
+<div class="gallery">
+
+<img src="gallery1.jpg" alt="Nature Image 1">
+
+<img src="gallery2.jpg" alt="Nature Image 2">
+
+<img src="gallery3.jpg" alt="Nature Image 3">
+
+<img src="gallery4.jpg" alt="Nature Image 4">
+
+</div>
+
+</section>
+
+<section id="tree-counter">
+
+<h2>Tree Plantation Counter</h2>
+
+<p>
+Click the button below to plant a virtual tree and help grow the forest.
+</p>
+
+<div class="counter-box">
+
+<h1 id="treeCount">0</h1>
+
+<button onclick="plantTree()" class="btn">
+🌳 Plant a Tree
+</button>
+
+</div>
+
+</section>
+
+<section id="quiz">
+
+<h2>Green Quiz</h2>
+
+<div class="quiz-box">
+
+<div class="question">
+
+<p><strong>1. Which gas do trees release?</strong></p>
+
+<label>
+<input type="radio" name="q1" value="correct">
+Oxygen
+</label><br>
+
+<label>
+<input type="radio" name="q1">
+Carbon Dioxide
+</label><br>
+
+<label>
+<input type="radio" name="q1">
+Nitrogen
+</label>
+
+</div>
+
+<div class="question">
+
+<p><strong>2. Which colour bin is generally used for biodegradable waste?</strong></p>
+
+<label>
+<input type="radio" name="q2" value="correct">
+Green
+</label><br>
+
+<label>
+<input type="radio" name="q2">
+Blue
+</label><br>
+
+<label>
+<input type="radio" name="q2">
+Red
+</label>
+
+</div>
+
+<div class="question">
+
+<p><strong>3. Which habit helps save water?</strong></p>
+
+<label>
+<input type="radio" name="q3" value="correct">
+Turn off the tap while brushing
+</label><br>
+
+<label>
+<input type="radio" name="q3">
+Keep the tap running
+</label><br>
+
+<label>
+<input type="radio" name="q3">
+Wash one spoon at a time
+</label>
+
+</div>
+
+<button class="btn" onclick="checkQuiz()">
+Check My Score
+</button>
+
+<p id="result"></p>
+
+</div>
+
+</section>
+
+<section id="feedback">
+
+<h2>Feedback</h2>
+
+<form id="feedbackForm">
+
+<input
+type="text"
+id="name"
+placeholder="Your Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Your Email"
+required>
+
+<textarea
+id="message"
+placeholder="Write your feedback..."
+required></textarea>
+
+<button type="submit" class="btn">
+Submit Feedback
+</button>
+
+</form>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<p>
+Have suggestions or ideas? We'd love to hear from you.
+</p>
+
+<p>
+
+<strong>Email:</strong>
+
+<a href="mailto:kmalik602@gmail.com">
+
+kmalik602@gmail.com
+
+</a>
+
+</p>
+
+</section>
+
+<footer>
+
+<h2>🌱 Green Sprouts</h2>
+
+<p>
+Together we can create a greener and cleaner future.
+Every small action makes a big difference.
+</p>
+
+<p>
+© 2026 Green Sprouts. All Rights Reserved.
+</p>
+
+</footer>
+
+<button id="darkModeBtn" title="Dark Mode">
+🌙
+</button>
+
+<button id="topBtn" title="Back to Top">
+⬆
+</button>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+let treeCount = 0;
+
+const treeDisplay = document.getElementById("treeCount");
+const quizResult = document.getElementById("result");
+const feedbackForm = document.getElementById("feedbackForm");
+const darkModeBtn = document.getElementById("darkModeBtn");
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", function () {
+
+if(window.scrollY > 300){
+
+topBtn.style.display = "block";
+
+}else{
+
+topBtn.style.display = "none";
+
+}
+
+});
+
+topBtn.style.display = "none";
+
+topBtn.addEventListener("click", function(){
+
+window.scrollTo({
+
+top:0,
+behavior:"smooth"
+
+});
+
+});
+
+darkModeBtn.addEventListener("click", function(){
+
+document.body.classList.toggle("dark-mode");
+
+if(document.body.classList.contains("dark-mode")){
+
+darkModeBtn.innerHTML="☀";
+
+}else{
+
+darkModeBtn.innerHTML="🌙";
+
+}
+
+});
+
+window.plantTree = function(){
+
+treeCount++;
+
+treeDisplay.innerHTML = treeCount;
+
+if(treeCount==10){
+
+alert("🎉 Great job! You have planted 10 virtual trees!");
+
+}
+
+if(treeCount==25){
+
+alert("🌳 Amazing! 25 trees planted!");
+
+}
+
+if(treeCount==50){
+
+alert("🏆 Eco Hero! 50 trees planted!");
+
+}
+
+};
+
+window.checkQuiz = function(){
+
+let score = 0;
+
+const q1 = document.querySelector('input[name="q1"]:checked');
+const q2 = document.querySelector('input[name="q2"]:checked');
+const q3 = document.querySelector('input[name="q3"]:checked');
+
+if(q1 && q1.value=="correct") score++;
+if(q2 && q2.value=="correct") score++;
+if(q3 && q3.value=="correct") score++;
+
+let message="";
+
+if(score==3){
+
+message="🏆 Excellent! You scored 3/3.";
+
+}
+else if(score==2){
+
+message="🌿 Great! You scored 2/3.";
+
+}
+else if(score==1){
+
+message="🙂 Good try! You scored 1/3.";
+
+}
+else{
+
+message="🌱 Keep learning! You scored 0/3.";
+
+}
+
+quizResult.innerHTML = message;
+
+};
+
+feedbackForm.addEventListener("submit", function(event){
+
+event.preventDefault();
+
+const name = document.getElementById("name").value.trim();
+
+alert("Thank you, " + name + "! 🌱 Your feedback has been submitted successfully.");
+
+feedbackForm.reset();
+
+});
+
+const galleryImages = document.querySelectorAll(".gallery img");
+
+galleryImages.forEach(function(image){
+
+image.addEventListener("mouseenter", function(){
+
+image.style.transform = "scale(1.08)";
+image.style.transition = "0.4s";
+
+});
+
+image.addEventListener("mouseleave", function(){
+
+image.style.transform = "scale(1)";
+
+});
+
+});
+
+const cards = document.querySelectorAll(".card, .mission-card, .tip");
+
+const observer = new IntersectionObserver(function(entries){
+
+entries.forEach(function(entry){
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity = "1";
+entry.target.style.transform = "translateY(0)";
+
+}
+
+});
+
+},{
+threshold:0.2
+});
+
+cards.forEach(function(card){
+
+card.style.opacity = "0";
+card.style.transform = "translateY(40px)";
+card.style.transition = "0.8s";
+
+observer.observe(card);
+
+});
+
+});
+</script>
+</body>
+
+</html>
